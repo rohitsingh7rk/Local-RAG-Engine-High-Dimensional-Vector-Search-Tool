@@ -217,7 +217,19 @@ node tests/test_frontend.js
 ```
 
 See TEST_REPORT.md for verification details and limitations.
+## Project Screenshots
 
+![Screenshot 1](images/ph1.png)
+
+![Screenshot 2](images/ph2.png)
+
+![Screenshot 3](images/ph3.png)
+
+![Screenshot 4](images/ph4.png)
+
+![Screenshot 5](images/ph5.png)
+
+![Screenshot 6](images/ph6.png)
 ## GitHub and deployment
 
 Suggested repository for this edition (create it on GitHub before using the URL): `https://github.com/rohitsingh7rk/RohitAI-VectorEngine`.
