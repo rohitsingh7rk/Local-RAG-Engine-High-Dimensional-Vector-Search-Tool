@@ -1,0 +1,57 @@
+name: Build Windows executable
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "**.cpp"
+      - "**.h"
+      - "**.html"
+      - "**.bat"
+      - "tests/**"
+      - ".github/workflows/windows-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Build standalone Windows x64 executable
+        shell: msys2 {0}
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00 -static -pthread main.cpp -o db.exe -lws2_32 -lcrypt32
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run HTTP and frontend regression tests on Windows
+        shell: pwsh
+        run: |
+          python tests/test_api.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_frontend.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package the tested executable and interface
+        uses: actions/upload-artifact@v4
+        with:
+          name: RohitAI-Windows-x64
+          if-no-files-found: error
+          path: |
+            db.exe
+            index.html
+            START_ROHITAI.bat
+            run.bat
+            README.md
+            THIRD_PARTY_NOTICES.md
