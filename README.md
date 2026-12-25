@@ -1,10 +1,6 @@
-# RohitAI VectorEngine — corrected edition
+# RohitAI VectorEngine
 
 An educational **C++ vector database and local retrieval-augmented generation (RAG) application**. It includes a browser UI, three search algorithms and distance metrics, a 2D PCA visualization, a REST API, and Ollama-backed document embeddings and answers.
-
-**Maintainer:** Rohit.
-
-RohitAI VectorEngine is a renamed and corrected edition of an existing project shared by a friend, with permission to adapt it, bug fixes, validation, and regression tests. See the attribution section below.
 
 ## Features
 
@@ -236,12 +232,5 @@ Suggested repository for this edition (create it on GitHub before using the URL)
 
 Commit the source, headers, build scripts, README, tests and the `.github/workflows/windows-build.yml` workflow. The executable, environment files and local artifacts are excluded by .gitignore. A GitHub repository stores source code; you still need to run the native application and Ollama on a computer.
 
-This is a localhost educational demo, not a public production database. It lacks authentication, per-user isolation, persistent storage, quotas, robust model lifecycle management and production monitoring. Do not expose it publicly without addressing those limitations.
-
-## Attribution and license
-
-**Maintainer of this edition:** Rohit.
-
-Adapted from a friend's existing vector engine project, with permission reported by the maintainer. Original implementation and interface credit belongs to the original creator; this edition does not claim sole authorship. The original README identified the project license as MIT. Bug fixes and testing are documented in TEST_REPORT.md.
-
+## license
 The supplied cpp-httplib header retains its copyright and MIT notice for Yuji Hirose. See THIRD_PARTY_NOTICES.md.
