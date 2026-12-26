@@ -228,7 +228,9 @@ See TEST_REPORT.md for verification details and limitations.
 ![Screenshot 6](images/ph6.png)
 ## Author
 Rohit kumar
+
 B.Tech, Electrical Engineering
+
 Delhi Technological University
 ## license
 The supplied cpp-httplib header retains its copyright and MIT notice for Yuji Hirose. See THIRD_PARTY_NOTICES.md.
