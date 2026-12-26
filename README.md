@@ -226,11 +226,9 @@ See TEST_REPORT.md for verification details and limitations.
 ![Screenshot 5](images/ph5.png)
 
 ![Screenshot 6](images/ph6.png)
-## GitHub and deployment
-
-Suggested repository for this edition (create it on GitHub before using the URL): `https://github.com/rohitsingh7rk/RohitAI-VectorEngine`.
-
-Commit the source, headers, build scripts, README, tests and the `.github/workflows/windows-build.yml` workflow. The executable, environment files and local artifacts are excluded by .gitignore. A GitHub repository stores source code; you still need to run the native application and Ollama on a computer.
-
+## Author
+Rohit kumar
+B.Tech, Electrical Engineering
+Delhi Technological University
 ## license
 The supplied cpp-httplib header retains its copyright and MIT notice for Yuji Hirose. See THIRD_PARTY_NOTICES.md.
